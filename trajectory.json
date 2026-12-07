@@ -1,0 +1,112 @@
+{
+  "query": "У мене в Миколаєві сонячні панелі 5 кВт. Скільки вони згенерують за день у липні за ясної погоди та скільки гривень це зекономить за 30 днів?",
+  "stop_reason": "completed",
+  "total_steps": 6,
+  "total_time_ms": 8238,
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node_name": "agent",
+      "input": "У мене в Миколаєві сонячні панелі 5 кВт. Скільки вони згенерують за день у липні за ясної погоди та скільки гривень це зекономить за 30 днів?",
+      "output": "Tool calls: ['get_solar_forecast_mykolaiv']",
+      "tool_calls": [
+        {
+          "name": "get_solar_forecast_mykolaiv",
+          "args": {
+            "panel_power_kw": 5,
+            "month": "липень",
+            "weather": "ясно"
+          },
+          "id": "call_5xdWhHlCWqSugfYadNZmqPUc",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-07T22:43:04.067673+00:00",
+      "duration_ms": 2131,
+      "elapsed_ms": 2143
+    },
+    {
+      "step_number": 2,
+      "node_name": "tools",
+      "input": "[{'name': 'get_solar_forecast_mykolaiv', 'args': {'panel_power_kw': 5, 'month': 'липень', 'weather': 'ясно'}, 'id': 'call_5xdWhHlCWqSugfYadNZmqPUc', 'type': 'tool_call'}]",
+      "output": "Прогноз генерації СЕС у м. Миколаїв (липень, ясно):\nПотужність панелей: 5.0 кВт (PSH: 6.3 год, коеф. погоди: 1.0).\nОчікувана добова генерація: 25.83 кВт·год.\nОцінка: Вистачить для повного добового покриття середнього домогосподарства та зарядки АКБ.",
+      "tool_calls": [
+        {
+          "name": "get_solar_forecast_mykolaiv",
+          "args": {
+            "panel_power_kw": 5,
+            "month": "липень",
+            "weather": "ясно"
+          },
+          "id": "call_5xdWhHlCWqSugfYadNZmqPUc",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-07T22:43:04.070827+00:00",
+      "duration_ms": 2,
+      "elapsed_ms": 2146
+    },
+    {
+      "step_number": 3,
+      "node_name": "agent",
+      "input": "Прогноз генерації СЕС у м. Миколаїв (липень, ясно):\nПотужність панелей: 5.0 кВт (PSH: 6.3 год, коеф. погоди: 1.0).\nОчікувана добова генерація: 25.83 кВт·год.\nОцінка: Вистачить для повного добового покриття середнього домогосподарства та зарядки АКБ.",
+      "output": "Tool calls: ['calculate_home_electricity_cost']",
+      "tool_calls": [
+        {
+          "name": "calculate_home_electricity_cost",
+          "args": {
+            "daily_kwh": 25.83,
+            "days": 30,
+            "tariff_mode": "solar_savings"
+          },
+          "id": "call_VrYQscB5sTi8ZfoVd0igomeT",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-07T22:43:05.523630+00:00",
+      "duration_ms": 1452,
+      "elapsed_ms": 3599
+    },
+    {
+      "step_number": 4,
+      "node_name": "tools",
+      "input": "[{'name': 'calculate_home_electricity_cost', 'args': {'daily_kwh': 25.83, 'days': 30, 'tariff_mode': 'solar_savings'}, 'id': 'call_VrYQscB5sTi8ZfoVd0igomeT', 'type': 'tool_call'}]",
+      "output": "Режим: Економія від власної СЕС (заміщення денного тарифу) (4.32 грн/кВт·год).\nПеріод: 30 дн. × 25.83 кВт·год/добу = 774.90 кВт·год.\nСума: 3347.57 грн.",
+      "tool_calls": [
+        {
+          "name": "calculate_home_electricity_cost",
+          "args": {
+            "daily_kwh": 25.83,
+            "days": 30,
+            "tariff_mode": "solar_savings"
+          },
+          "id": "call_VrYQscB5sTi8ZfoVd0igomeT",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-07T22:43:05.525658+00:00",
+      "duration_ms": 1,
+      "elapsed_ms": 3601
+    },
+    {
+      "step_number": 5,
+      "node_name": "agent",
+      "input": "Режим: Економія від власної СЕС (заміщення денного тарифу) (4.32 грн/кВт·год).\nПеріод: 30 дн. × 25.83 кВт·год/добу = 774.90 кВт·год.\nСума: 3347.57 грн.",
+      "output": "Ваші сонячні панелі потужністю 5 кВт у липні за ясної погоди згенерують приблизно 25.83 кВт·год електроенергії за день. За 30 днів це складе 774.90 кВт·год, що зекономить вам приблизно 3347.57 грн.",
+      "tool_calls": [],
+      "timestamp": "2026-12-07T22:43:08.036264+00:00",
+      "duration_ms": 2510,
+      "elapsed_ms": 6111
+    },
+    {
+      "step_number": 6,
+      "node_name": "formatter",
+      "input": "Ваші сонячні панелі потужністю 5 кВт у липні за ясної погоди згенерують приблизно 25.83 кВт·год електроенергії за день. За 30 днів це складе 774.90 кВт·год, що зекономить вам приблизно 3347.57 грн.",
+      "output": "{\"answer\":\"Ваші сонячні панелі потужністю 5 кВт у липні за ясної погоди згенерують приблизно 25.83 кВт·год електроенергії за день. За 30 днів це складе 774.90 кВт·год, що зекономить вам приблизно 3347.57 грн.\",\"confidence\":0.95,\"sources\":[\"get_solar_forecast_mykolaiv\",\"calculate_home_electricity_cost\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-07T22:43:10.162243+00:00",
+      "duration_ms": 2125,
+      "elapsed_ms": 8237
+    }
+  ]
+}

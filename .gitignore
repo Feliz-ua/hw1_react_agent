@@ -1,0 +1,16 @@
+# Віртуальне середовище
+.venv/
+venv/
+
+# Кеш Python
+__pycache__/
+*.py[cod]
+
+# Секрети та API-ключі (НІКОЛИ не пушити на GitHub)
+.env
+.env.*
+
+# Налаштування редактора та ОС
+.vscode/
+.DS_Store
+Thumbs.db
